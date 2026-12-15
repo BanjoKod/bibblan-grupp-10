@@ -1,13 +1,21 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
-        Bibliotek fantasy = new Fantasy();
-        Bibliotek scifi = new SciFi();
+        List<Bibliotek> bibliotek = new ArrayList<>();
+        bibliotek.add(new Fantasy());
+        bibliotek.add(new SciFi());
 
-        fantasy.visaBocker();
-        System.out.println();
-        scifi.visaBocker();
+        for (Bibliotek b : bibliotek) {
+            b.visaBocker();
+            System.out.println();
+        }
 
-        System.out.println("\n=== Lånar och lämnar tillbaka ===");
+        System.out.println("=== Lånar och lämnar tillbaka ===");
+        Bibliotek scifi = hitta(bibliotek, "Sci-fi");
+        Bibliotek fantasy = hitta(bibliotek, "Fantasy");
+
         scifi.lana("Dune - Frank Herbert");
         scifi.lana("Dune - Frank Herbert");
         fantasy.lana("Sagan om ringen - Tolkien");
@@ -16,5 +24,14 @@ public class Main {
         scifi.visaBocker();
 
         scifi.lamnaTillbaka("Dune - Frank Herbert");
+    }
+
+    private static Bibliotek hitta(List<Bibliotek> lista, String kategori) {
+        for (Bibliotek b : lista) {
+            if (b.getKategori().equals(kategori)) {
+                return b;
+            }
+        }
+        return null;
     }
 }
