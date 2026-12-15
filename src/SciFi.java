@@ -1,7 +1,7 @@
 public class SciFi extends Bibliotek {
 
     public SciFi() {
-        bocker.add("Dune - Frank Herbert");
+        bocker.add(new Bok(3, "Dune", "Frank Herbert"));
     }
 
     @Override

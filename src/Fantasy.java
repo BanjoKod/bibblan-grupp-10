@@ -1,8 +1,8 @@
 public class Fantasy extends Bibliotek {
 
     public Fantasy() {
-        bocker.add("Sagan om ringen - Tolkien");
-        bocker.add("Harry Potter - J.K. Rowling");
+        bocker.add(new Bok(1, "Sagan om ringen", "Tolkien"));
+        bocker.add(new Bok(2, "Harry Potter", "J.K. Rowling"));
     }
 
     @Override

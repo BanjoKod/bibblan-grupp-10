@@ -16,14 +16,14 @@ public class Main {
         Bibliotek scifi = hitta(bibliotek, "Sci-fi");
         Bibliotek fantasy = hitta(bibliotek, "Fantasy");
 
-        scifi.lana("Dune - Frank Herbert");
-        scifi.lana("Dune - Frank Herbert");
-        fantasy.lana("Sagan om ringen - Tolkien");
+        scifi.lana(3);
+        scifi.lana(3);
+        fantasy.lana(1);
 
         System.out.println();
         scifi.visaBocker();
 
-        scifi.lamnaTillbaka("Dune - Frank Herbert");
+        scifi.lamnaTillbaka(3);
     }
 
     private static Bibliotek hitta(List<Bibliotek> lista, String kategori) {
