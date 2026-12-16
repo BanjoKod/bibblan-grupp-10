@@ -14,14 +14,13 @@ public class Main {
             System.out.println("\n=== BIBLIOTEK ===");
             System.out.println("1. Visa Fantasy");
             System.out.println("2. Visa SciFi");
-            System.out.println("3. Lägg till bok");
-            System.out.println("4. Ändra bok");
-            System.out.println("5. Ta bort bok");
+            System.out.println("3. Personalinloggning");
             System.out.println("0. Avsluta");
 
             int choice = input.readInt("Välj: ");
 
             switch (choice) {
+
                 case 1:
                     fantasy.visaBocker();
                     break;
@@ -30,28 +29,88 @@ public class Main {
                     scifi.visaBocker();
                     break;
 
-
                 case 3:
-                    String nyBok = input.readText("Titel på ny bok: ");
-                    fantasy.laggTillBok(nyBok);
-                    break;
 
-                case 4:
-                    String gammalTitel = input.readText("Nuvarande titel: ");
-                    String nyTitel = input.readText("Ny titel: ");
+                    String password = input.readText("Lösenord: ");
 
-                    fantasy.andraBok(gammalTitel, nyTitel);
-                    break;
+                    if (password.equals("admin123")) {
 
-                case 5:
-                    String taBort = input.readText("Titel att ta bort: ");
+                        System.out.println("Inloggning lyckades.");
 
-                    fantasy.taBortBok(taBort);
+                        boolean staffMenu = true;
+
+                        while (staffMenu) {
+
+                            System.out.println("\n=== PERSONAL ===");
+                            System.out.println("1. Lägg till bok");
+                            System.out.println("2. Ändra bok");
+                            System.out.println("3. Ta bort bok");
+                            System.out.println("4. Visa Fantasy");
+                            System.out.println("5. Visa SciFi");
+                            System.out.println("0. Logga ut");
+
+                            int staffChoice = input.readInt("Välj: ");
+
+                            switch (staffChoice) {
+
+                                case 1:
+
+                                    String nyBok =
+                                            input.readText("Titel på ny bok: ");
+
+                                    fantasy.laggTillBok(nyBok);
+                                    break;
+
+                                case 2:
+
+                                    String gammalTitel =
+                                            input.readText("Nuvarande titel: ");
+
+                                    String nyTitel =
+                                            input.readText("Ny titel: ");
+
+                                    fantasy.andraBok(gammalTitel, nyTitel);
+                                    break;
+
+                                case 3:
+
+                                    String taBort =
+                                            input.readText("Titel att ta bort: ");
+
+                                    fantasy.taBortBok(taBort);
+                                    break;
+
+                                case 4:
+                                    fantasy.visaBocker();
+                                    break;
+
+                                case 5:
+                                    scifi.visaBocker();
+                                    break;
+
+                                case 0:
+                                    System.out.println("Utloggad.");
+                                    staffMenu = false;
+                                    break;
+
+                                default:
+                                    System.out.println("Ogiltigt val.");
+                            }
+                        }
+
+                    } else {
+                        System.out.println("Fel lösenord.");
+                    }
+
                     break;
 
                 case 0:
+                    System.out.println("Programmet avslutas.");
                     running = false;
                     break;
+
+                default:
+                    System.out.println("Ogiltigt val.");
             }
         }
     }
