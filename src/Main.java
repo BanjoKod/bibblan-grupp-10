@@ -1,20 +1,58 @@
 public class Main {
+
     public static void main(String[] args) {
+
         Bibliotek fantasy = new Fantasy();
         Bibliotek scifi = new SciFi();
 
-        fantasy.visaBocker();
-        System.out.println();
-        scifi.visaBocker();
+        InputHelper input = new InputHelper();
 
-        System.out.println("\n=== Lånar och lämnar tillbaka ===");
-        scifi.lana("Dune - Frank Herbert");
-        scifi.lana("Dune - Frank Herbert");
-        fantasy.lana("Sagan om ringen - Tolkien");
+        boolean running = true;
 
-        System.out.println();
-        scifi.visaBocker();
+        while (running) {
 
-        scifi.lamnaTillbaka("Dune - Frank Herbert");
+            System.out.println("\n=== BIBLIOTEK ===");
+            System.out.println("1. Visa Fantasy");
+            System.out.println("2. Visa SciFi");
+            System.out.println("3. Lägg till bok");
+            System.out.println("4. Ändra bok");
+            System.out.println("5. Ta bort bok");
+            System.out.println("0. Avsluta");
+
+            int choice = input.readInt("Välj: ");
+
+            switch (choice) {
+                case 1:
+                    fantasy.visaBocker();
+                    break;
+
+                case 2:
+                    scifi.visaBocker();
+                    break;
+
+
+                case 3:
+                    String nyBok = input.readText("Titel på ny bok: ");
+                    fantasy.laggTillBok(nyBok);
+                    break;
+
+                case 4:
+                    String gammalTitel = input.readText("Nuvarande titel: ");
+                    String nyTitel = input.readText("Ny titel: ");
+
+                    fantasy.andraBok(gammalTitel, nyTitel);
+                    break;
+
+                case 5:
+                    String taBort = input.readText("Titel att ta bort: ");
+
+                    fantasy.taBortBok(taBort);
+                    break;
+
+                case 0:
+                    running = false;
+                    break;
+            }
+        }
     }
 }

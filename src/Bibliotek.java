@@ -26,11 +26,42 @@ public abstract class Bibliotek {
         }
     }
 
-    public void lamnaTillbaka(String titel) {
-        if (utlanade.remove(titel)) {
-            System.out.println("\"" + titel + "\" är återlämnad.");
-        } else {
-            System.out.println("\"" + titel + "\" var inte utlånad.");
+    public void laggTillBok(String titel) {
+
+        if (titel == null || titel.trim().isEmpty()) {
+            System.out.println("Ogiltig titel.");
+            return;
         }
+
+        bocker.add(titel);
+        System.out.println("Boken lades till.");
+    }
+
+    public void taBortBok(String titel) {
+
+        if (bocker.remove(titel)) {
+            System.out.println("Boken togs bort.");
+        } else {
+            System.out.println("Boken finns inte.");
+        }
+    }
+
+
+    public void andraBok(String gammalTitel, String nyTitel) {
+
+        int index = bocker.indexOf(gammalTitel);
+
+        if (index == -1) {
+            System.out.println("Boken finns inte.");
+            return;
+        }
+
+        if (nyTitel == null || nyTitel.trim().isEmpty()) {
+            System.out.println("Ogiltig titel.");
+            return;
+        }
+
+        bocker.set(index, nyTitel);
+        System.out.println("Boken uppdaterades.");
     }
 }
