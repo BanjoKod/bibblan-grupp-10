@@ -2,28 +2,34 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Bibliotek fantasy = new Fantasy();
-        Bibliotek scifi = new SciFi();
-
-        // 1. Previous demo flow
-        fantasy.visaBocker();
-        System.out.println();
-        scifi.visaBocker();
-
-        System.out.println("\n=== Lånar och lämnar tillbaka ===");
-        scifi.lana("Dune - Frank Herbert");
-        scifi.lana("Dune - Frank Herbert");
-        fantasy.lana("Sagan om ringen - Tolkien");
-
-        System.out.println();
-        scifi.visaBocker();
-
-        scifi.lamnaTillbaka("Dune - Frank Herbert");
-
-        // 2. Your interactive menu afterwards
+        Boklista boklista = new Boklista();
         InputHelper input = new InputHelper();
 
+        // 1. Previous demo flow adapted to Boklista and Bok
+        boklista.visaAllaBocker();
+
+        System.out.println("=== Lånar och lämnar tillbaka ===");
+        Bok dune = boklista.hittaBok("Dune");
+        if (dune != null) {
+            dune.lana();
+            dune.lana(); // visar att den redan är utlånad
+        }
+
+        Bok sagan = boklista.hittaBok("Sagan om ringen");
+        if (sagan != null) {
+            sagan.lana();
+        }
+
+        System.out.println();
+        boklista.visaAllaBocker();
+
+        if (dune != null) {
+            dune.lamnaTillbaka();
+        }
+
+        // 2. Interactive menu afterwards
         boolean running = true;
+        int nextId = boklista.getBocker().size() + 1;
 
         while (running) {
 
@@ -38,11 +44,11 @@ public class Main {
             switch (choice) {
 
                 case 1:
-                    fantasy.visaBocker();
+                    boklista.visaKategori("Fantasy");
                     break;
 
                 case 2:
-                    scifi.visaBocker();
+                    boklista.visaKategori("SciFi");
                     break;
 
                 case 3:
@@ -70,38 +76,36 @@ public class Main {
                             switch (staffChoice) {
 
                                 case 1:
+                                    String kategori = input.readText("Kategori (Fantasy/SciFi): ");
+                                    String nyBokTitel = input.readText("Titel på ny bok: ");
+                                    String forfattare = input.readText("Författare: ");
 
-                                    String nyBok =
-                                            input.readText("Titel på ny bok: ");
-
-                                    fantasy.laggTillBok(nyBok);
+                                    if (kategori.equalsIgnoreCase("Fantasy")) {
+                                        boklista.laggTillBok(new Fantasy(nextId++, nyBokTitel, forfattare));
+                                    } else if (kategori.equalsIgnoreCase("SciFi")) {
+                                        boklista.laggTillBok(new SciFi(nextId++, nyBokTitel, forfattare));
+                                    } else {
+                                        System.out.println("Ogiltig kategori. Skriv Fantasy eller SciFi.");
+                                    }
                                     break;
 
                                 case 2:
-
-                                    String gammalTitel =
-                                            input.readText("Nuvarande titel: ");
-
-                                    String nyTitel =
-                                            input.readText("Ny titel: ");
-
-                                    fantasy.andraBok(gammalTitel, nyTitel);
+                                    String gammalTitel = input.readText("Nuvarande titel: ");
+                                    String nyTitel = input.readText("Ny titel: ");
+                                    boklista.andraBok(gammalTitel, nyTitel);
                                     break;
 
                                 case 3:
-
-                                    String taBort =
-                                            input.readText("Titel att ta bort: ");
-
-                                    fantasy.taBortBok(taBort);
+                                    String taBort = input.readText("Titel att ta bort: ");
+                                    boklista.taBortBok(taBort);
                                     break;
 
                                 case 4:
-                                    fantasy.visaBocker();
+                                    boklista.visaKategori("Fantasy");
                                     break;
 
                                 case 5:
-                                    scifi.visaBocker();
+                                    boklista.visaKategori("SciFi");
                                     break;
 
                                 case 0:
