@@ -5,6 +5,7 @@ public class Main {
         Boklista boklista = new Boklista();
         InputHelper input = new InputHelper();
 
+        // 1. Previous demo flow adapted to Boklista and Bok
         boklista.visaAllaBocker();
 
         System.out.println("=== Lånar och lämnar tillbaka ===");
@@ -36,8 +37,6 @@ public class Main {
             System.out.println("1. Visa Fantasy");
             System.out.println("2. Visa SciFi");
             System.out.println("3. Personalinloggning");
-            System.out.println("4. Sök på titel");
-            System.out.println("5. Fritextsökning (titel och författare)");
             System.out.println("0. Avsluta");
 
             int choice = input.readInt("Välj: ");
@@ -125,14 +124,6 @@ public class Main {
 
                     break;
 
-                case 4:
-                    sok(boklista, input.readText("Titel eller del av titel: "), false);
-                    break;
-
-                case 5:
-                    sok(boklista, input.readText("Sökord: "), true);
-                    break;
-
                 case 0:
                     System.out.println("Programmet avslutas.");
                     running = false;
@@ -141,34 +132,6 @@ public class Main {
                 default:
                     System.out.println("Ogiltigt val.");
             }
-        }
-    }
-
-    // Söker på del av ord och bryr sig inte om stora/små bokstäver
-    private static void sok(Boklista boklista, String sokord, boolean fritext) {
-        String s = sokord.trim().toLowerCase();
-
-        if (s.isEmpty()) {
-            System.out.println("Du måste skriva något att söka efter.");
-            return;
-        }
-
-        int antal = 0;
-        for (Bok bok : boklista.getBocker()) {
-            boolean traff = bok.getTitel().toLowerCase().contains(s)
-                    || (fritext && bok.getForfattare().toLowerCase().contains(s));
-
-            if (traff) {
-                System.out.println("- " + bok.getTitel() + ", " + bok.getForfattare()
-                        + " (" + bok.getClass().getSimpleName() + ")");
-                antal++;
-            }
-        }
-
-        if (antal == 0) {
-            System.out.println("Inga träffar hittades.");
-        } else {
-            System.out.println("Antal träffar: " + antal);
         }
     }
 }
