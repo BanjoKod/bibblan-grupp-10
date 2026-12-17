@@ -1,7 +1,7 @@
-public class SciFi extends Bibliotek {
+public class SciFi extends Bok {
 
-    public SciFi() {
-        bocker.add(new Bok(3, "Dune", "Frank Herbert"));
+    public SciFi(int id, String titel, String forfattare) {
+        super(id, titel, forfattare);
     }
 
     @Override

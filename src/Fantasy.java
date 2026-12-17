@@ -1,8 +1,7 @@
-public class Fantasy extends Bibliotek {
+public class Fantasy extends Bok {
 
-    public Fantasy() {
-        bocker.add(new Bok(1, "Sagan om ringen", "Tolkien"));
-        bocker.add(new Bok(2, "Harry Potter", "J.K. Rowling"));
+    public Fantasy(int id, String titel, String forfattare) {
+        super(id, titel, forfattare);
     }
 
     @Override
