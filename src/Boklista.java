@@ -19,7 +19,7 @@ public class Boklista {
     public void visaAllaBocker() {
         for (Bok bok : bocker) {
             System.out.println(bok);
-            System.out.println("Kategori: " + bok.getKategori());
+            System.out.println("Lånetid: " + bok.getLanetid() + " dagar");
             System.out.println();
         }
     }
