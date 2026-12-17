@@ -1,42 +1,174 @@
-import java.util.ArrayList;
-import java.util.List;
-
 public class Main {
+
     public static void main(String[] args) {
-        List<Bok> bocker = new ArrayList<>();
-        bocker.add(new Fantasy(1, "Sagan om ringen", "Tolkien"));
-        bocker.add(new Fantasy(2, "Harry Potter", "J.K. Rowling"));
-        bocker.add(new SciFi(3, "Dune", "Frank Herbert"));
 
-        visaBocker(bocker);
+        Boklista boklista = new Boklista();
+        InputHelper input = new InputHelper();
 
-        System.out.println();
+        boklista.visaAllaBocker();
+
         System.out.println("=== Lånar och lämnar tillbaka ===");
-        Bok dune = hitta(bocker, 3);
-        Bok ringen = hitta(bocker, 1);
+        Bok dune = boklista.hittaBok("Dune");
+        if (dune != null) {
+            dune.lana();
+            dune.lana(); // visar att den redan är utlånad
+        }
 
-        dune.lana();
-        dune.lana();
-        ringen.lana();
+        Bok sagan = boklista.hittaBok("Sagan om ringen");
+        if (sagan != null) {
+            sagan.lana();
+        }
 
         System.out.println();
-        visaBocker(bocker);
+        boklista.visaAllaBocker();
 
-        dune.lamnaTillbaka();
-    }
-
-    private static void visaBocker(List<Bok> bocker) {
-        for (Bok bok : bocker) {
-            System.out.println("- " + bok);
+        if (dune != null) {
+            dune.lamnaTillbaka();
         }
-    }
 
-    private static Bok hitta(List<Bok> bocker, int id) {
-        for (Bok bok : bocker) {
-            if (bok.getId() == id) {
-                return bok;
+        // 2. Interactive menu afterwards
+        boolean running = true;
+        int nextId = boklista.getBocker().size() + 1;
+
+        while (running) {
+
+            System.out.println("\n=== BIBLIOTEK ===");
+            System.out.println("1. Visa Fantasy");
+            System.out.println("2. Visa SciFi");
+            System.out.println("3. Personalinloggning");
+            System.out.println("4. Sök på titel");
+            System.out.println("5. Fritextsökning (titel och författare)");
+            System.out.println("0. Avsluta");
+
+            int choice = input.readInt("Välj: ");
+
+            switch (choice) {
+
+                case 1:
+                    boklista.visaKategori("Fantasy");
+                    break;
+
+                case 2:
+                    boklista.visaKategori("SciFi");
+                    break;
+
+                case 3:
+
+                    String password = input.readText("Lösenord: ");
+
+                    if (password.equals("admin123")) {
+
+                        System.out.println("Inloggning lyckades.");
+
+                        boolean staffMenu = true;
+
+                        while (staffMenu) {
+
+                            System.out.println("\n=== PERSONAL ===");
+                            System.out.println("1. Lägg till bok");
+                            System.out.println("2. Ändra bok");
+                            System.out.println("3. Ta bort bok");
+                            System.out.println("4. Visa Fantasy");
+                            System.out.println("5. Visa SciFi");
+                            System.out.println("0. Logga ut");
+
+                            int staffChoice = input.readInt("Välj: ");
+
+                            switch (staffChoice) {
+
+                                case 1:
+                                    String kategori = input.readText("Kategori (Fantasy/SciFi): ");
+                                    String nyBokTitel = input.readText("Titel på ny bok: ");
+                                    String forfattare = input.readText("Författare: ");
+
+                                    if (kategori.equalsIgnoreCase("Fantasy")) {
+                                        boklista.laggTillBok(new Fantasy(nextId++, nyBokTitel, forfattare));
+                                    } else if (kategori.equalsIgnoreCase("SciFi")) {
+                                        boklista.laggTillBok(new SciFi(nextId++, nyBokTitel, forfattare));
+                                    } else {
+                                        System.out.println("Ogiltig kategori. Skriv Fantasy eller SciFi.");
+                                    }
+                                    break;
+
+                                case 2:
+                                    String gammalTitel = input.readText("Nuvarande titel: ");
+                                    String nyTitel = input.readText("Ny titel: ");
+                                    boklista.andraBok(gammalTitel, nyTitel);
+                                    break;
+
+                                case 3:
+                                    String taBort = input.readText("Titel att ta bort: ");
+                                    boklista.taBortBok(taBort);
+                                    break;
+
+                                case 4:
+                                    boklista.visaKategori("Fantasy");
+                                    break;
+
+                                case 5:
+                                    boklista.visaKategori("SciFi");
+                                    break;
+
+                                case 0:
+                                    System.out.println("Utloggad.");
+                                    staffMenu = false;
+                                    break;
+
+                                default:
+                                    System.out.println("Ogiltigt val.");
+                            }
+                        }
+
+                    } else {
+                        System.out.println("Fel lösenord.");
+                    }
+
+                    break;
+
+                case 4:
+                    sok(boklista, input.readText("Titel eller del av titel: "), false);
+                    break;
+
+                case 5:
+                    sok(boklista, input.readText("Sökord: "), true);
+                    break;
+
+                case 0:
+                    System.out.println("Programmet avslutas.");
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("Ogiltigt val.");
             }
         }
-        return null;
+    }
+
+    // Söker på del av ord och bryr sig inte om stora/små bokstäver
+    private static void sok(Boklista boklista, String sokord, boolean fritext) {
+        String s = sokord.trim().toLowerCase();
+
+        if (s.isEmpty()) {
+            System.out.println("Du måste skriva något att söka efter.");
+            return;
+        }
+
+        int antal = 0;
+        for (Bok bok : boklista.getBocker()) {
+            boolean traff = bok.getTitel().toLowerCase().contains(s)
+                    || (fritext && bok.getForfattare().toLowerCase().contains(s));
+
+            if (traff) {
+                System.out.println("- " + bok.getTitel() + ", " + bok.getForfattare()
+                        + " (" + bok.getClass().getSimpleName() + ")");
+                antal++;
+            }
+        }
+
+        if (antal == 0) {
+            System.out.println("Inga träffar hittades.");
+        } else {
+            System.out.println("Antal träffar: " + antal);
+        }
     }
 }
