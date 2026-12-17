@@ -4,7 +4,7 @@ public class Main {
 
         Boklista boklista = new Boklista();
         InputHelper input = new InputHelper();
-
+        
         boklista.visaAllaBocker();
 
         System.out.println("=== Lånar och lämnar tillbaka ===");
