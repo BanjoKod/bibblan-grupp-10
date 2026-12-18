@@ -35,9 +35,11 @@ public class Main {
 
             System.out.println("\n=== BIBLIOTEK ===");
             System.out.println("1. Visa Fantasy");
-            System.out.println("2. Visa SciFi");
+            System.out.println("2. Visa Sci-Fi");
             System.out.println("3. Personalinloggning");
+            System.out.println("4. Sök böcker");
             System.out.println("0. Avsluta");
+
 
             int choice = input.readInt("Välj: ");
 
@@ -48,7 +50,7 @@ public class Main {
                     break;
 
                 case 2:
-                    boklista.visaKategori("SciFi");
+                    boklista.visaKategori("Sci-Fi");
                     break;
 
                 case 3:
@@ -68,7 +70,7 @@ public class Main {
                             System.out.println("2. Ändra bok");
                             System.out.println("3. Ta bort bok");
                             System.out.println("4. Visa Fantasy");
-                            System.out.println("5. Visa SciFi");
+                            System.out.println("5. Visa Sci-Fi");
                             System.out.println("0. Logga ut");
 
                             int staffChoice = input.readInt("Välj: ");
@@ -105,7 +107,7 @@ public class Main {
                                     break;
 
                                 case 5:
-                                    boklista.visaKategori("SciFi");
+                                    boklista.visaKategori("Sci-fi");
                                     break;
 
                                 case 0:
@@ -122,6 +124,11 @@ public class Main {
                         System.out.println("Fel lösenord.");
                     }
 
+                    break;
+
+                case 4:
+                    String sokord = input.readText("Sök titel eller författare: ");
+                    boklista.sokBocker(sokord);
                     break;
 
                 case 0:
