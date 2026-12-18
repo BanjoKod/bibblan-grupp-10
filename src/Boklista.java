@@ -79,4 +79,30 @@ public class Boklista {
             System.out.println("Hittade ingen bok med titeln \"" + titel + "\".");
         }
     }
+
+
+    public void sokBocker(String sokord) {
+        boolean hittad = false;
+
+        String sok = sokord.toLowerCase();
+
+        for (Bok bok : bocker) {
+            String titel = bok.getTitel().toLowerCase();
+            String forfattare = bok.getForfattare().toLowerCase();
+
+            if (titel.contains(sok) || forfattare.contains(sok)) {
+                System.out.println(bok);
+                hittad = true;
+            }
+        }
+
+        if (!hittad) {
+            System.out.println("Inga böcker hittades.");
+        }
+    }
+
+
+
+
+
 }
